@@ -1,5 +1,5 @@
-import { useState, useEffect, useRef } from 'react';
-import { Plus, Minus, Search, Menu, Play, Pause, RotateCcw } from 'lucide-react';
+import { useState, useRef } from 'react';
+import { Plus, Minus, Search, Menu } from 'lucide-react';
 import {
   motion,
   AnimatePresence,
@@ -119,8 +119,6 @@ function StepIcon({ index, active }: { index: number; active: boolean }) {
 export function VideoWalkthroughSection({ t, onOpenProposal }: VideoWalkthroughSectionProps) {
   const [activeStep, setActiveStep] = useState<number>(0);
   const [userLockedStep, setUserLockedStep] = useState<boolean>(false);
-  const [isPlaying, setIsPlaying] = useState<boolean>(false);
-  const [progress, setProgress] = useState<number>(0);
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReduced = useReducedMotion();
 
@@ -143,39 +141,11 @@ export function VideoWalkthroughSection({ t, onOpenProposal }: VideoWalkthroughS
   const crystalRightY = useTransform(scrollYProgress, [0, 1], prefersReduced ? [0, 0] : [-18, 22]);
 
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
-    if (isPlaying || userLockedStep || prefersReduced) return;
+    if (userLockedStep || prefersReduced) return;
     if (latest < 0.38) setActiveStep(0);
     else if (latest < 0.68) setActiveStep(1);
     else setActiveStep(2);
   });
-
-  useEffect(() => {
-    if (!isPlaying) return;
-    const timer = window.setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          setIsPlaying(false);
-          return 100;
-        }
-        const next = prev + 1.5;
-        if (next < 33) setActiveStep(0);
-        else if (next < 66) setActiveStep(1);
-        else setActiveStep(2);
-        return next;
-      });
-    }, 120);
-
-    return () => window.clearInterval(timer);
-  }, [isPlaying]);
-
-  const handleTogglePlay = () => {
-    setUserLockedStep(true);
-    if (progress >= 100) {
-      setProgress(0);
-      setActiveStep(0);
-    }
-    setIsPlaying((prev) => !prev);
-  };
 
   return (
     <section
@@ -199,7 +169,7 @@ export function VideoWalkthroughSection({ t, onOpenProposal }: VideoWalkthroughS
 
         {/* Unified 50/50 Split Container */}
         <div className="rounded-2xl border border-[#1f1f1f] bg-[#060606] overflow-hidden grid grid-cols-1 lg:grid-cols-2">
-          {/* Left Half: Dark Isometric Grid + Tilted Phone Preview + Play Button */}
+          {/* Left Half: Dark Isometric Grid + Tilted Phone Preview */}
           <div className="relative min-h-[380px] sm:min-h-[430px] bg-[#070707] border-b lg:border-b-0 lg:border-r border-[#1f1f1f] overflow-hidden flex items-center justify-center">
             <svg
               className="absolute inset-0 w-full h-full pointer-events-none opacity-65"
@@ -314,54 +284,7 @@ export function VideoWalkthroughSection({ t, onOpenProposal }: VideoWalkthroughS
               </div>
             </motion.div>
 
-            <div className="absolute inset-0 bg-gradient-to-t from-[#060606]/75 via-[#060606]/25 to-transparent pointer-events-none z-10" />
-
-            {/* Centered Lime Play / Pause Button */}
-            <button
-              type="button"
-              onClick={handleTogglePlay}
-              aria-label={isPlaying ? 'Pause walkthrough' : 'Play walkthrough'}
-              className="relative z-20 w-[72px] h-[72px] rounded-full bg-[#b0f127] hover:bg-[#c0fb42] active:scale-95 text-[#060606] flex items-center justify-center shadow-[0_14px_40px_rgba(176,241,39,0.3)] transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-            >
-              {isPlaying ? (
-                <Pause className="w-7 h-7 fill-[#060606] text-[#060606]" />
-              ) : (
-                <Play className="w-7 h-7 fill-[#060606] text-[#060606] ml-1" />
-              )}
-            </button>
-
-            {(isPlaying || progress > 0) && (
-              <div className="absolute inset-x-4 bottom-4 z-20 bg-[#0d0d0d]/95 border border-[#242424] px-4 py-3">
-                <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <div className="text-[11px] font-medium text-[#b0f127]">
-                      {t.steps[activeStep].screenLabel}
-                    </div>
-                    <div className="text-[13px] font-medium text-white mt-0.5">
-                      {t.steps[activeStep].screenHeadline}
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setProgress(0);
-                      setActiveStep(0);
-                      setIsPlaying(false);
-                    }}
-                    className="p-1.5 text-[#9a9a9a] hover:text-white transition-colors cursor-pointer"
-                    aria-label="Reset walkthrough"
-                  >
-                    <RotateCcw className="w-4 h-4" />
-                  </button>
-                </div>
-                <div className="mt-2.5 h-1 w-full bg-[#222222] overflow-hidden">
-                  <div
-                    className="h-full bg-[#b0f127] transition-[width] duration-150"
-                    style={{ width: `${Math.min(100, progress)}%` }}
-                  />
-                </div>
-              </div>
-            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#060606]/70 via-transparent to-transparent pointer-events-none z-10" />
           </div>
 
           {/* Right Half: 3-Step Interactive Accordion */}
