@@ -22,33 +22,51 @@ export function FeaturesBentoSection({
     >
       <div className="max-w-[1140px] mx-auto px-6 lg:px-8">
         {/* Top Row: Display Heading + Two Sharp Action Buttons */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-7 mb-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-7 mb-10 lg:mb-12">
           <h2
             id="features-bento-heading"
-            className="font-display font-medium text-[clamp(2.15rem,3.8vw,3.15rem)] leading-[1.12] tracking-[-0.025em] text-white"
+            className="font-display font-medium text-[clamp(1.85rem,7.8vw,2.15rem)] sm:text-[clamp(2.15rem,3.8vw,3.15rem)] leading-[1.15] sm:leading-[1.12] tracking-[-0.025em] text-white"
           >
-            <MaskedLine delay={0}>
-              {t.line1Prefix}
-              <span className="text-[#b0f127]">{t.line1Accent}</span>
-            </MaskedLine>
-            <MaskedLine delay={0.1}>
-              <span className="text-[#b0f127]">{t.line2Accent}</span>
-              {t.line2Suffix}
-            </MaskedLine>
+            {/* Mobile: unified 3-line flow with even line spacing */}
+            <span className="block sm:hidden max-w-[19ch]">
+              <MaskedLine delay={0}>
+                {t.line1Prefix}
+                <span className="text-[#b0f127]">
+                  {t.line1Accent} {t.line2Accent}
+                </span>
+                {t.line2Suffix}
+              </MaskedLine>
+            </span>
+
+            {/* Desktop/Tablet: preserved 2-line masked headline */}
+            <span className="hidden sm:block">
+              <MaskedLine delay={0}>
+                {t.line1Prefix}
+                <span className="text-[#b0f127]">{t.line1Accent}</span>
+              </MaskedLine>
+              <MaskedLine delay={0.1}>
+                <span className="text-[#b0f127]">{t.line2Accent}</span>
+                {t.line2Suffix}
+              </MaskedLine>
+            </span>
           </h2>
 
-          <ScrollReveal delay={0.14} y={14} className="flex flex-wrap items-center gap-4 shrink-0">
+          <ScrollReveal
+            delay={0.14}
+            y={14}
+            className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto shrink-0"
+          >
             <button
               type="button"
               onClick={onOpenProposal}
-              className="bg-[#b0f127] hover:bg-[#c0fb42] active:bg-[#a3e31e] text-[#060606] font-medium text-[14px] px-8 py-4 leading-none transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="w-full sm:w-auto text-center bg-[#b0f127] hover:bg-[#c0fb42] active:bg-[#a3e31e] text-[#060606] font-medium text-[14px] px-8 py-4 leading-none transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               {t.primaryCta}
             </button>
             <button
               type="button"
               onClick={onBrowseFeatures}
-              className="bg-transparent hover:bg-white/[0.04] text-white font-medium text-[14px] px-7 py-4 leading-none border border-[#737373] hover:border-white transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b0f127]"
+              className="w-full sm:w-auto text-center bg-transparent hover:bg-white/[0.04] text-white font-medium text-[14px] px-7 py-4 leading-none border border-[#737373] hover:border-white transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b0f127]"
             >
               {t.secondaryCta}
             </button>

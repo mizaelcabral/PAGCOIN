@@ -1,13 +1,24 @@
 import { useState } from 'react';
 import { ArrowRight, Code2 } from 'lucide-react';
 import { LivingMedia, MaskedLine, ScrollReveal } from './MotionPrimitives';
-import laptopPixUsdtImg from '../assets/images/oncoin_laptop_pix_usdt_1796775355016.jpg';
 import type { TranslationContent } from '../i18n/translations';
 
 interface DownloadBannerSectionProps {
   t: TranslationContent['downloadBanner'];
   onOpenProposal: () => void;
   onOpenApiDocs: () => void;
+}
+
+function highlightPixUsdt(text: string) {
+  return text.split(/(PIX|USDT)/g).map((part, idx) =>
+    part === 'PIX' || part === 'USDT' ? (
+      <span key={`${part}-${idx}`} className="text-[#b0f127]">
+        {part}
+      </span>
+    ) : (
+      part
+    )
+  );
 }
 
 export function DownloadBannerSection({
@@ -60,10 +71,9 @@ export function DownloadBannerSection({
               className="font-display font-medium text-[clamp(2.15rem,3.8vw,3.15rem)] leading-[1.13] tracking-[-0.025em] text-white"
             >
               <MaskedLine delay={0}>
-                <span className="text-[#b0f127]">{t.line1Accent}</span>
-                {t.line1Suffix}
+                {highlightPixUsdt(`${t.line1Accent}${t.line1Suffix}`)}
               </MaskedLine>
-              <MaskedLine delay={0.1}>{t.line2}</MaskedLine>
+              <MaskedLine delay={0.1}>{highlightPixUsdt(t.line2)}</MaskedLine>
             </h2>
 
             <ScrollReveal delay={0.14}>
@@ -102,11 +112,11 @@ export function DownloadBannerSection({
               tiltMax={3.2}
               subtleZoom={false}
               sheen={false}
-              className="w-full max-w-[560px] lg:w-[114%] lg:-mr-14 relative mix-blend-lighten"
+              className="w-full max-w-[560px] lg:w-[114%] lg:-mr-14 relative"
             >
               {!imageFailed ? (
                 <img
-                  src={laptopPixUsdtImg}
+                  src="/assets/coinpag-laptop-pix-usdt.png"
                   alt="Isometric COINPAG operations laptop displaying balance, 3D bar charts, cards, and stacked PIX and USDT coins"
                   referrerPolicy="no-referrer"
                   onError={() => setImageFailed(true)}
