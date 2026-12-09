@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-obsidian: #060606;
+  --color-lime-accent: #b0f127;
+  --color-lime-accent-hover: #c0fb42;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #060606;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Effect 1: Lenis Smooth Scroll helpers */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Effect 3: Foto Viva subtle ambient breathing */
+@keyframes subtleFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.012);
+  }
+}
+
+.hero-artwork-float {
+  animation: subtleFloat 6.5s ease-in-out infinite;
+}
+
+@keyframes livingPhotoBreath {
+  0%,
+  100% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(0, -3px, 0);
+  }
+}
+
+.living-photo-breath {
+  animation: livingPhotoBreath 11s ease-in-out infinite;
+}
+
+/* Vertical Testimonials Marquee */
+@keyframes marqueeVerticalUp {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.testimonial-scroll-col-1 {
+  animation: marqueeVerticalUp 28s linear infinite;
+}
+
+.testimonial-scroll-col-2 {
+  animation: marqueeVerticalUp 35s linear infinite;
+}
+
+.testimonial-scroll-col-3 {
+  animation: marqueeVerticalUp 31s linear infinite;
+}
+
+.testimonial-column:hover .testimonial-scroll-track {
+  animation-play-state: paused;
+}
+
+/* Effect 5: Native View Transitions API choreography */
+@keyframes vtFadeOut {
+  from {
+    opacity: 1;
+    filter: blur(0px);
+  }
+  to {
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+
+@keyframes vtFadeIn {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+::view-transition-old(root) {
+  animation: vtFadeOut 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: vtFadeIn 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+::view-transition-group(*) {
+  animation-duration: 360ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-artwork-float,
+  .living-photo-breath,
+  .testimonial-scroll-col-1,
+  .testimonial-scroll-col-2,
+  .testimonial-scroll-col-3 {
+    animation: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+}

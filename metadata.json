@@ -1,0 +1,8 @@
+{
+  "name": "ONCOIN — Buy and Trade Cryptos",
+  "description": "Buy and trade cryptocurrencies with precision, real-time portfolio tracking, and instant execution on ONCOIN.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
