@@ -87,7 +87,7 @@ export function Header({
   return (
     <header className="w-full bg-[#060606] relative z-30">
       <div className="max-w-[1140px] mx-auto px-6 lg:px-8 h-[88px] flex items-center justify-between gap-8">
-        {/* Brand Zone — PAGCOIN Logo */}
+        {/* Brand Zone — COINPAG Logo */}
         <a
           href="#home"
           onClick={(e) => {
@@ -95,11 +95,11 @@ export function Header({
             onSelectNav('home');
           }}
           className="inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b0f127]"
-          aria-label="PAGCOIN Home"
+          aria-label="COINPAG Home"
         >
           <img
-            src="/assets/aistudio/Logo_neon_PAGCOIN_em_preto_d2ea8969.png"
-            alt="PAGCOIN"
+            src="/assets/aistudio/Logo_COINPAG_em_Neon_Lime_058869d5.png"
+            alt="COINPAG"
             referrerPolicy="no-referrer"
             draggable={false}
             className="h-[60px] sm:h-[74px] w-auto object-contain block mix-blend-lighten select-none -ml-3"

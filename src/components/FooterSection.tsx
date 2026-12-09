@@ -99,7 +99,7 @@ export function FooterSection({
                 {!imageFailed ? (
                   <img
                     src={footerPixUsdtImg}
-                    alt="Isometric PAGCOIN PIX and USDT portfolio artwork"
+                    alt="Isometric COINPAG PIX and USDT portfolio artwork"
                     referrerPolicy="no-referrer"
                     onError={() => setImageFailed(true)}
                     className="w-full h-auto block"
@@ -219,7 +219,7 @@ export function FooterSection({
         </div>
       </div>
 
-      {/* Bottom Bar — PAGCOIN Logo */}
+      {/* Bottom Bar — COINPAG Logo */}
       <div className="border-t border-[#1e1e1e]">
         <div className="max-w-[1140px] mx-auto px-6 lg:px-8 py-7 flex flex-col md:flex-row items-center justify-between gap-5">
           <a
@@ -229,11 +229,11 @@ export function FooterSection({
               onSelectNav('home');
             }}
             className="inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b0f127]"
-            aria-label="PAGCOIN Home"
+            aria-label="COINPAG Home"
           >
             <img
-              src="/assets/aistudio/Logo_neon_PAGCOIN_em_preto_d2ea8969.png"
-              alt="PAGCOIN"
+              src="/assets/aistudio/Logo_COINPAG_em_Neon_Lime_058869d5.png"
+              alt="COINPAG"
               referrerPolicy="no-referrer"
               draggable={false}
               className="h-[56px] sm:h-[66px] w-auto object-contain block mix-blend-lighten select-none -ml-3"

@@ -232,10 +232,10 @@ export function ProposalModal({ open, t, onClose }: ProposalModalProps) {
 type CodeLang = 'node' | 'curl' | 'python';
 
 const CODE_SNIPPETS: Record<CodeLang, string> = {
-  node: `const res = await fetch('https://api.pagcoin.io/v1/payouts', {
+  node: `const res = await fetch('https://api.coinpag.io/v1/payouts', {
   method: 'POST',
   headers: {
-    Authorization: \`Bearer \${PAGCOIN_KEY}\`,
+    Authorization: \`Bearer \${COINPAG_KEY}\`,
     'Idempotency-Key': '8f2a-19c0',
   },
   body: JSON.stringify({
@@ -244,8 +244,8 @@ const CODE_SNIPPETS: Record<CodeLang, string> = {
     account: 'unidade_leste',
   }),
 });`,
-  curl: `curl -X POST https://api.pagcoin.io/v1/payouts \\
-  -H "Authorization: Bearer $PAGCOIN_KEY" \\
+  curl: `curl -X POST https://api.coinpag.io/v1/payouts \\
+  -H "Authorization: Bearer $COINPAG_KEY" \\
   -H "Idempotency-Key: 8f2a-19c0" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -256,9 +256,9 @@ const CODE_SNIPPETS: Record<CodeLang, string> = {
   python: `import requests
 
 res = requests.post(
-    "https://api.pagcoin.io/v1/payouts",
+    "https://api.coinpag.io/v1/payouts",
     headers={
-        "Authorization": f"Bearer {PAGCOIN_KEY}",
+        "Authorization": f"Bearer {COINPAG_KEY}",
         "Idempotency-Key": "8f2a-19c0",
     },
     json={

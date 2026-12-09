@@ -177,7 +177,7 @@ export default function App() {
                   {!illustrationFailed ? (
                     <img
                       src="/assets/aistudio/Carteira_Isom_trica_com_S_mbolos_Pix_e_USDT_Pretos_bc45b6d7.png"
-                      alt="Ilustração isométrica da carteira PAGCOIN com ícones PIX e USDT"
+                      alt="Ilustração isométrica da carteira COINPAG com ícones PIX e USDT"
                       referrerPolicy="no-referrer"
                       onError={() => setIllustrationFailed(true)}
                       className="w-full h-auto block hero-artwork-float"
@@ -186,7 +186,7 @@ export default function App() {
                   ) : (
                     <div className="w-full aspect-[1467/1072] border border-[#202020] bg-[#0b0b0b] flex flex-col items-center justify-center p-8 text-center">
                       <span className="font-display text-xl font-semibold text-[#b0f127]">
-                        PAGCOIN PIX &amp; USDT
+                        COINPAG PIX &amp; USDT
                       </span>
                     </div>
                   )}

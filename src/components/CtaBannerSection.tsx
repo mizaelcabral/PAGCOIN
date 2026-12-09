@@ -33,7 +33,7 @@ export function CtaBannerSection({ t, onOpenProposal, onOpenApiDocs }: CtaBanner
               >
                 <img
                   src={ctaPixUsdtImg}
-                  alt="Isometric PAGCOIN mobile wallet showcasing USDT settlement card, portfolio chart, and floating PIX and USDT coins"
+                  alt="Isometric COINPAG mobile wallet showcasing USDT settlement card, portfolio chart, and floating PIX and USDT coins"
                   referrerPolicy="no-referrer"
                   onError={() => setImageFailed(true)}
                   className="w-full h-auto block select-none"
@@ -43,7 +43,7 @@ export function CtaBannerSection({ t, onOpenProposal, onOpenApiDocs }: CtaBanner
             ) : (
               <div className="w-full max-w-[420px] aspect-square border border-[#060606]/25 flex flex-col items-center justify-center p-8 my-8 text-center">
                 <span className="font-display text-xl font-semibold text-[#060606]">
-                  PAGCOIN PIX &amp; USDT
+                  COINPAG PIX &amp; USDT
                 </span>
               </div>
             )}

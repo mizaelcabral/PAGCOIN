@@ -107,7 +107,7 @@ export function DownloadBannerSection({
               {!imageFailed ? (
                 <img
                   src={laptopPixUsdtImg}
-                  alt="Isometric PAGCOIN operations laptop displaying balance, 3D bar charts, cards, and stacked PIX and USDT coins"
+                  alt="Isometric COINPAG operations laptop displaying balance, 3D bar charts, cards, and stacked PIX and USDT coins"
                   referrerPolicy="no-referrer"
                   onError={() => setImageFailed(true)}
                   className="w-full h-auto block select-none"
@@ -116,7 +116,7 @@ export function DownloadBannerSection({
               ) : (
                 <div className="w-full aspect-[566/400] border border-[#242424] bg-[#0e0e0e] flex flex-col items-center justify-center p-8 my-8 text-center">
                   <span className="font-display text-xl font-semibold text-[#b0f127]">
-                    PAGCOIN PIX &amp; USDT
+                    COINPAG PIX &amp; USDT
                   </span>
                 </div>
               )}

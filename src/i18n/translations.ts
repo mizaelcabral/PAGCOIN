@@ -246,7 +246,7 @@ export interface TranslationContent {
 
 export const TRANSLATIONS: Record<Locale, TranslationContent> = {
   pt: {
-    metaTitle: 'PAGCOIN — Infraestrutura PIX e USDT para Empresas',
+    metaTitle: 'COINPAG — Infraestrutura PIX e USDT para Empresas',
     header: {
       home: 'Início',
       about: 'Empresa',
@@ -402,7 +402,7 @@ export const TRANSLATIONS: Record<Locale, TranslationContent> = {
     walkthrough: {
       line1: 'Veja como é simples',
       line2Prefix: 'integrar a ',
-      line2Accent: 'PAGCOIN API.',
+      line2Accent: 'COINPAG API.',
       cta: 'Quero integrar',
       phoneTitle: 'Orquestração',
       currentAssets: 'Eventos recentes',
@@ -605,12 +605,12 @@ export const TRANSLATIONS: Record<Locale, TranslationContent> = {
           title: 'Como integrar PIX e liquidação USDT em 7 dias',
           image: resourcePixUsdtTradeImg,
           imageAlt:
-            'Blocos isométricos com cartões de liquidação e conversão em tempo real na plataforma PAGCOIN',
+            'Blocos isométricos com cartões de liquidação e conversão em tempo real na plataforma COINPAG',
           readTime: '4 min de leitura',
           summary:
             'Veja como estruturar sandbox, chaves por time, cobrança PIX e conversão BRL/USDT usando o mesmo contrato.',
           paragraphs: [
-            'Operações B2B que recebem em reais e liquidam em USDT precisam de uma única camada previsível. Com a API PAGCOIN, cada cobrança PIX gera um evento idempotente que registra a taxa de conversão e dispara a liquidação sem retrabalho.',
+            'Operações B2B que recebem em reais e liquidam em USDT precisam de uma única camada previsível. Com a API COINPAG, cada cobrança PIX gera um evento idempotente que registra a taxa de conversão e dispara a liquidação sem retrabalho.',
             'No ambiente sandbox você valida payloads, estados canônicos (Solicitada, Em conversão, Liquidada) e assinatura HMAC antes de virar a chave para produção.',
           ],
         },
@@ -654,7 +654,7 @@ export const TRANSLATIONS: Record<Locale, TranslationContent> = {
       mainCol3: ['E-commerce', 'Mobilidade', 'Solicitar proposta'],
       utilityCol: ['Visão geral', 'Documentação API', 'Eventos Webhook', 'Ambiente Sandbox'],
       templateCol: ['Início', 'Verticais B2B', 'Compliance', 'Termos de uso', 'Privacidade', 'Política de cookies'],
-      copyrightPrefix: 'Copyright © PAGCOIN B2B | Infraestrutura tecnológica ',
+      copyrightPrefix: 'Copyright © COINPAG B2B | Infraestrutura tecnológica ',
       copyrightLink1: 'PIX & USDT',
       copyrightMid: ' · ',
       copyrightLink2: 'Status da API',
@@ -826,7 +826,7 @@ export const TRANSLATIONS: Record<Locale, TranslationContent> = {
   },
 
   en: {
-    metaTitle: 'PAGCOIN — Enterprise PIX & USDT Infrastructure',
+    metaTitle: 'COINPAG — Enterprise PIX & USDT Infrastructure',
     header: {
       home: 'Home',
       about: 'About',
@@ -982,7 +982,7 @@ export const TRANSLATIONS: Record<Locale, TranslationContent> = {
     walkthrough: {
       line1: 'Watch how easy it is',
       line2Prefix: 'to integrate ',
-      line2Accent: 'PAGCOIN.',
+      line2Accent: 'COINPAG.',
       cta: 'Get proposal',
       phoneTitle: 'Orchestration',
       currentAssets: 'Recent events',
@@ -1185,12 +1185,12 @@ export const TRANSLATIONS: Record<Locale, TranslationContent> = {
           title: 'How to integrate PIX and USDT settlement in 7 days',
           image: resourcePixUsdtTradeImg,
           imageAlt:
-            'Isometric blocks showing real-time settlement and conversion cards on the PAGCOIN platform',
+            'Isometric blocks showing real-time settlement and conversion cards on the COINPAG platform',
           readTime: '4 min read',
           summary:
             'Learn how to configure sandbox keys, PIX pay-ins, and BRL/USDT conversion under one predictable contract.',
           paragraphs: [
-            'B2B operations collecting BRL via PIX and settling in USDT need a single predictable contract. With the PAGCOIN API, every PIX pay-in creates an idempotent event that locks the FX rate and triggers settlement automatically.',
+            'B2B operations collecting BRL via PIX and settling in USDT need a single predictable contract. With the COINPAG API, every PIX pay-in creates an idempotent event that locks the FX rate and triggers settlement automatically.',
             'Inside the sandbox environment you can test payloads, canonical states (Requested, Converting, Settled), and HMAC signatures before switching to production.',
           ],
         },
@@ -1234,7 +1234,7 @@ export const TRANSLATIONS: Record<Locale, TranslationContent> = {
       mainCol3: ['E-commerce', 'Mobility', 'Request proposal'],
       utilityCol: ['Product Overview', 'API Docs', 'Webhook Events', 'Sandbox Access'],
       templateCol: ['Home', 'B2B Verticals', 'Compliance', 'Terms of Use', 'Privacy Policy', 'Cookie Policy'],
-      copyrightPrefix: 'Copyright © PAGCOIN B2B | Technology infrastructure ',
+      copyrightPrefix: 'Copyright © COINPAG B2B | Technology infrastructure ',
       copyrightLink1: 'PIX & USDT',
       copyrightMid: ' · ',
       copyrightLink2: 'API Status',
@@ -1406,7 +1406,7 @@ export const TRANSLATIONS: Record<Locale, TranslationContent> = {
   },
 
   es: {
-    metaTitle: 'PAGCOIN — Infraestructura PIX y USDT para Empresas',
+    metaTitle: 'COINPAG — Infraestructura PIX y USDT para Empresas',
     header: {
       home: 'Inicio',
       about: 'Empresa',
@@ -1562,7 +1562,7 @@ export const TRANSLATIONS: Record<Locale, TranslationContent> = {
     walkthrough: {
       line1: 'Mira qué fácil es',
       line2Prefix: 'integrar ',
-      line2Accent: 'PAGCOIN API.',
+      line2Accent: 'COINPAG API.',
       cta: 'Pedir propuesta',
       phoneTitle: 'Orquestación',
       currentAssets: 'Eventos recientes',
@@ -1765,12 +1765,12 @@ export const TRANSLATIONS: Record<Locale, TranslationContent> = {
           title: 'Cómo integrar PIX y liquidación USDT en 7 días',
           image: resourcePixUsdtTradeImg,
           imageAlt:
-            'Bloques isométricos con tarjetas de liquidación y conversión en tiempo real en PAGCOIN',
+            'Bloques isométricos con tarjetas de liquidación y conversión en tiempo real en COINPAG',
           readTime: '4 min de lectura',
           summary:
             'Descubre cómo estructurar sandbox, llaves por equipo, cobros PIX y conversión BRL/USDT bajo un solo contrato.',
           paragraphs: [
-            'Las operaciones B2B que cobran en reales y liquidan en USDT requieren una sola capa predecible. Con la API de PAGCOIN, cada cobro PIX genera un evento idempotente que registra la tasa y dispara la liquidación.',
+            'Las operaciones B2B que cobran en reales y liquidan en USDT requieren una sola capa predecible. Con la API de COINPAG, cada cobro PIX genera un evento idempotente que registra la tasa y dispara la liquidación.',
             'En el entorno sandbox validas payloads, estados canónicos (Solicitada, En conversión, Liquidada) y firmas HMAC antes de pasar a producción.',
           ],
         },
@@ -1814,7 +1814,7 @@ export const TRANSLATIONS: Record<Locale, TranslationContent> = {
       mainCol3: ['E-commerce', 'Movilidad', 'Pedir propuesta'],
       utilityCol: ['Visión general', 'Documentación API', 'Eventos Webhook', 'Entorno Sandbox'],
       templateCol: ['Inicio', 'Verticales B2B', 'Compliance', 'Términos de uso', 'Privacidad', 'Política de cookies'],
-      copyrightPrefix: 'Copyright © PAGCOIN B2B | Infraestructura tecnológica ',
+      copyrightPrefix: 'Copyright © COINPAG B2B | Infraestructura tecnológica ',
       copyrightLink1: 'PIX & USDT',
       copyrightMid: ' · ',
       copyrightLink2: 'Estado de API',
