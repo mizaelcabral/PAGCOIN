@@ -258,7 +258,7 @@ export function PitchDeckPage({
         className="w-full bg-[#141414] py-24 md:py-28 overflow-x-clip"
       >
         <div className="max-w-[1140px] mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-12 lg:gap-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10">
             {/* Left Copy */}
             <div className="lg:col-span-5">
               <p className="text-[13px] font-medium text-[#b0f127] mb-3">{t.problem.index}</p>
@@ -277,22 +277,6 @@ export function PitchDeckPage({
                   {t.problem.description}
                 </p>
               </ScrollReveal>
-
-              <ul className="mt-7 space-y-4">
-                {t.problem.bullets.map((bullet, idx) => (
-                  <ScrollReveal key={bullet} delay={0.18 + idx * 0.06} y={10}>
-                    <li className="flex items-start gap-3 text-[14px] leading-[1.58] text-[#d4d4d4]">
-                      <span
-                        className="mt-1 w-[18px] h-[18px] rounded-full bg-[#b0f127]/15 border border-[#b0f127]/50 flex items-center justify-center shrink-0"
-                        aria-hidden="true"
-                      >
-                        <Check className="w-3 h-3 text-[#b0f127]" strokeWidth={2.5} />
-                      </span>
-                      <span>{bullet}</span>
-                    </li>
-                  </ScrollReveal>
-                ))}
-              </ul>
             </div>
 
             {/* Right Comparison Table */}
@@ -322,6 +306,28 @@ export function PitchDeckPage({
                 </div>
               </ScrollReveal>
             </div>
+          </div>
+
+          {/* 3 Equal-Width Aligned Pain-Point Cards Below */}
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            {t.problem.bullets.map((bullet, idx) => (
+              <ScrollReveal key={bullet} delay={0.14 + idx * 0.07} y={14} className="h-full">
+                <div className="h-full rounded-2xl border border-[#242424] bg-[#0a0a0a] p-6 sm:p-7 flex flex-col justify-between gap-5 transition-colors duration-150 hover:border-[#343434]">
+                  <div className="flex items-center justify-between gap-3">
+                    <span
+                      className="w-8 h-8 rounded-full bg-[#b0f127]/12 border border-[#b0f127]/45 flex items-center justify-center shrink-0"
+                      aria-hidden="true"
+                    >
+                      <Check className="w-3.5 h-3.5 text-[#b0f127]" strokeWidth={2.5} />
+                    </span>
+                    <span className="font-display text-[12px] font-medium text-[#6f6f6f] tabular-nums">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                  <p className="text-[14.5px] leading-[1.64] text-[#d8d8d8]">{bullet}</p>
+                </div>
+              </ScrollReveal>
+            ))}
           </div>
         </div>
       </section>
