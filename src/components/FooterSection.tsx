@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { LivingMedia, MaskedLine } from './MotionPrimitives';
-import { smoothScrollTo } from '../utils/smoothScroll';
 import footerPixUsdtImg from '../assets/images/oncoin_footer_pix_usdt_1796775356722.jpg';
 import type { NavSection } from './Header';
 import type { TranslationContent } from '../i18n/translations';
@@ -9,6 +8,8 @@ import type { TranslationContent } from '../i18n/translations';
 interface FooterSectionProps {
   t: TranslationContent['footer'];
   onSelectNav: (section: NavSection) => void;
+  onNavigateHomeSection: (sectionId: string) => void;
+  onOpenPitchDeck: (sectionId?: string) => void;
   onOpenApiDocs: () => void;
   onOpenProposal: () => void;
 }
@@ -16,13 +17,15 @@ interface FooterSectionProps {
 export function FooterSection({
   t,
   onSelectNav,
+  onNavigateHomeSection,
+  onOpenPitchDeck,
   onOpenApiDocs,
   onOpenProposal,
 }: FooterSectionProps) {
   const [imageFailed, setImageFailed] = useState(false);
 
   const scrollTo = (id: string) => {
-    smoothScrollTo(id);
+    onNavigateHomeSection(id);
   };
 
   const mainCol1Actions = [
@@ -62,6 +65,13 @@ export function FooterSection({
     () => onSelectNav('security'),
     () => onSelectNav('security'),
     () => onSelectNav('help'),
+  ];
+
+  const investorActions = [
+    () => onOpenPitchDeck(),
+    () => onOpenPitchDeck('deck-market'),
+    () => onOpenPitchDeck('deck-model'),
+    () => onOpenPitchDeck('deck-round'),
   ];
 
   return (
@@ -212,6 +222,38 @@ export function FooterSection({
                       </button>
                     </li>
                   ))}
+                </ul>
+              </div>
+
+              <div className="col-span-2 sm:col-span-1">
+                <h3 className="font-display text-[15px] font-semibold text-white mb-6">
+                  {t.investorsTitle}
+                </h3>
+                <ul className="space-y-3.5">
+                  {t.investorsCol.map((label, idx) => {
+                    const isPitchDeck = idx === 0;
+                    return (
+                      <li key={label}>
+                        <button
+                          type="button"
+                          onClick={investorActions[idx]}
+                          className={`inline-flex items-center gap-2 transition-colors duration-150 text-left cursor-pointer ${
+                            isPitchDeck
+                              ? 'text-white font-medium hover:text-[#b0f127] group'
+                              : 'text-[#9e9e9e] hover:text-white'
+                          }`}
+                        >
+                          <span>{label}</span>
+                          {isPitchDeck && (
+                            <ArrowRight
+                              className="w-3.5 h-3.5 text-[#b0f127] transition-transform duration-150 group-hover:translate-x-1"
+                              strokeWidth={2}
+                            />
+                          )}
+                        </button>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             </div>

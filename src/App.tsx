@@ -11,6 +11,7 @@ import { TestimonialsSection } from './components/TestimonialsSection';
 import { LatestResourcesSection } from './components/LatestResourcesSection';
 import { DownloadBannerSection } from './components/DownloadBannerSection';
 import { FooterSection } from './components/FooterSection';
+import { PitchDeckPage } from './components/PitchDeckPage';
 import { ProposalModal, ApiDocsModal, SectionModal } from './components/InteractiveModals';
 import {
   ScrollProgressBar,
@@ -26,6 +27,7 @@ import {
   runViewTransition,
 } from './utils/smoothScroll';
 import { TRANSLATIONS, type Locale } from './i18n/translations';
+import { PITCH_DECK_TRANSLATIONS } from './i18n/pitchDeckTranslations';
 
 const LOCALE_STORAGE_KEY = 'pagcoin_locale';
 
@@ -41,8 +43,21 @@ function getInitialLocale(): Locale {
   return 'pt';
 }
 
+type AppPage = 'home' | 'pitch-deck';
+
+function getInitialPage(): AppPage {
+  if (typeof window === 'undefined') return 'home';
+  const hash = window.location.hash.toLowerCase();
+  const path = window.location.pathname.toLowerCase();
+  if (hash.startsWith('#pitch-deck') || path === '/pitch-deck') {
+    return 'pitch-deck';
+  }
+  return 'home';
+}
+
 export default function App() {
   const [locale, setLocale] = useState<Locale>(getInitialLocale);
+  const [currentPage, setCurrentPage] = useState<AppPage>(getInitialPage);
   const [activeNav, setActiveNav] = useState<NavSection>('home');
   const [sectionModal, setSectionModal] = useState<Exclude<NavSection, 'home'> | null>(null);
   const [proposalOpen, setProposalOpen] = useState(false);
@@ -50,9 +65,19 @@ export default function App() {
   const [illustrationFailed, setIllustrationFailed] = useState(false);
 
   const t = TRANSLATIONS[locale];
+  const pitchT = PITCH_DECK_TRANSLATIONS[locale];
 
   useEffect(() => {
     return initSmoothScroll();
+  }, []);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const next = getInitialPage();
+      setCurrentPage(next);
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
   useEffect(() => {
@@ -61,13 +86,13 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.title = t.metaTitle;
+    document.title = currentPage === 'pitch-deck' ? pitchT.metaTitle : t.metaTitle;
     try {
       window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);
     } catch {
       // Ignore storage access errors
     }
-  }, [locale, t.metaTitle]);
+  }, [locale, currentPage, t.metaTitle, pitchT.metaTitle]);
 
   const handleChangeLocale = (nextLocale: Locale) => {
     if (nextLocale === locale) return;
@@ -76,23 +101,62 @@ export default function App() {
     });
   };
 
+  const navigateToHome = (targetSectionId?: string) => {
+    setSectionModal(null);
+    if (currentPage !== 'home') {
+      runViewTransition(() => {
+        setCurrentPage('home');
+      });
+      if (window.location.hash.toLowerCase().startsWith('#pitch-deck')) {
+        window.history.replaceState(null, '', window.location.pathname || '/');
+      }
+      window.setTimeout(() => {
+        if (targetSectionId) {
+          smoothScrollTo(targetSectionId);
+        } else {
+          smoothScrollTo(0, { immediate: true });
+        }
+      }, 60);
+    } else if (targetSectionId) {
+      smoothScrollTo(targetSectionId);
+    } else {
+      smoothScrollTo(0);
+    }
+  };
+
+  const handleOpenPitchDeck = (sectionId?: string) => {
+    setSectionModal(null);
+    if (currentPage !== 'pitch-deck') {
+      runViewTransition(() => {
+        setCurrentPage('pitch-deck');
+      });
+      window.history.replaceState(null, '', '#pitch-deck');
+      window.setTimeout(() => {
+        if (sectionId) {
+          smoothScrollTo(sectionId);
+        } else {
+          smoothScrollTo(0, { immediate: true });
+        }
+      }, 60);
+    } else if (sectionId) {
+      smoothScrollTo(sectionId);
+    } else {
+      smoothScrollTo(0);
+    }
+  };
+
   const handleSelectNav = (section: NavSection) => {
     setActiveNav(section);
     if (section === 'home') {
-      setSectionModal(null);
-      smoothScrollTo(0);
+      navigateToHome();
     } else if (section === 'wallet') {
-      setSectionModal(null);
-      smoothScrollTo('wallet-section');
+      navigateToHome('wallet-section');
     } else if (section === 'security') {
-      setSectionModal(null);
-      smoothScrollTo('security-section');
+      navigateToHome('security-section');
     } else if (section === 'markets') {
-      setSectionModal(null);
-      smoothScrollTo('features-section');
+      navigateToHome('features-section');
     } else if (section === 'blog') {
-      setSectionModal(null);
-      smoothScrollTo('resources-section');
+      navigateToHome('resources-section');
     } else {
       runViewTransition(() => {
         setSectionModal(section);
@@ -107,17 +171,41 @@ export default function App() {
         hidden={proposalOpen || apiDocsOpen || sectionModal !== null}
       />
 
-      {/* Above-the-fold Hero + Header + B2B Verticals */}
-      <div className="min-h-screen flex flex-col justify-between">
-        <Header
-          activeNav={activeNav}
-          locale={locale}
-          t={t.header}
-          onChangeLocale={handleChangeLocale}
-          onSelectNav={handleSelectNav}
-          onOpenApiDocs={() => runViewTransition(() => setApiDocsOpen(true))}
-          onOpenProposal={() => runViewTransition(() => setProposalOpen(true))}
-        />
+      {currentPage === 'pitch-deck' ? (
+        <>
+          <Header
+            activeNav={activeNav}
+            locale={locale}
+            t={t.header}
+            onChangeLocale={handleChangeLocale}
+            onSelectNav={handleSelectNav}
+            onOpenApiDocs={() => runViewTransition(() => setApiDocsOpen(true))}
+            onOpenProposal={() => runViewTransition(() => setProposalOpen(true))}
+          />
+
+          <main>
+            <PitchDeckPage
+              t={pitchT}
+              locale={locale}
+              onBackToHome={() => navigateToHome()}
+              onOpenProposal={() => runViewTransition(() => setProposalOpen(true))}
+              onOpenApiDocs={() => runViewTransition(() => setApiDocsOpen(true))}
+            />
+          </main>
+        </>
+      ) : (
+        <>
+          {/* Above-the-fold Hero + Header + B2B Verticals */}
+          <div className="min-h-screen flex flex-col justify-between">
+            <Header
+              activeNav={activeNav}
+              locale={locale}
+              t={t.header}
+              onChangeLocale={handleChangeLocale}
+              onSelectNav={handleSelectNav}
+              onOpenApiDocs={() => runViewTransition(() => setApiDocsOpen(true))}
+              onOpenProposal={() => runViewTransition(() => setProposalOpen(true))}
+            />
 
         {/* Hero Section — Preserved Visual Structure & Illustration */}
         <main id="home" className="flex-1 flex items-center">
@@ -246,11 +334,15 @@ export default function App() {
         onOpenProposal={() => setProposalOpen(true)}
         onOpenApiDocs={() => setApiDocsOpen(true)}
       />
+        </>
+      )}
 
       {/* Footer Section */}
       <FooterSection
         t={t.footer}
         onSelectNav={handleSelectNav}
+        onNavigateHomeSection={(sectionId) => navigateToHome(sectionId)}
+        onOpenPitchDeck={handleOpenPitchDeck}
         onOpenApiDocs={() => setApiDocsOpen(true)}
         onOpenProposal={() => setProposalOpen(true)}
       />

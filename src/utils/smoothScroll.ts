@@ -50,26 +50,38 @@ export function setSmoothScrollLocked(locked: boolean): void {
   }
 }
 
-export function smoothScrollTo(target: string | number, offset = 0): void {
+export function smoothScrollTo(
+  target: string | number,
+  offsetOrOptions: number | { offset?: number; immediate?: boolean } = 0
+): void {
   if (typeof window === 'undefined') return;
+
+  const offset =
+    typeof offsetOrOptions === 'number' ? offsetOrOptions : (offsetOrOptions.offset ?? 0);
+  const immediate =
+    typeof offsetOrOptions === 'number' ? false : Boolean(offsetOrOptions.immediate);
 
   if (lenisInstance && !prefersReducedMotion()) {
     if (typeof target === 'number') {
-      lenisInstance.scrollTo(target, { duration: 1.1 });
+      lenisInstance.scrollTo(target, immediate ? { immediate: true } : { duration: 1.1 });
       return;
     }
     const el = document.getElementById(target.replace(/^#/, ''));
     if (el) {
-      lenisInstance.scrollTo(el, { offset, duration: 1.15 });
+      lenisInstance.scrollTo(
+        el,
+        immediate ? { offset, immediate: true } : { offset, duration: 1.15 }
+      );
     }
     return;
   }
 
+  const behavior: ScrollBehavior = immediate || prefersReducedMotion() ? 'auto' : 'smooth';
   if (typeof target === 'number') {
-    window.scrollTo({ top: target, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    window.scrollTo({ top: target, behavior });
   } else {
     const el = document.getElementById(target.replace(/^#/, ''));
-    el?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    el?.scrollIntoView({ behavior });
   }
 }
 

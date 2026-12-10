@@ -176,11 +176,13 @@ export interface TranslationContent {
     mainPagesTitle: string;
     utilityPagesTitle: string;
     templatePagesTitle: string;
+    investorsTitle: string;
     mainCol1: string[];
     mainCol2: string[];
     mainCol3: string[];
     utilityCol: string[];
     templateCol: string[];
+    investorsCol: string[];
     copyrightPrefix: string;
     copyrightLink1: string;
     copyrightMid: string;
@@ -649,11 +651,13 @@ export const TRANSLATIONS: Record<Locale, TranslationContent> = {
       mainPagesTitle: 'Módulos',
       utilityPagesTitle: 'Produto',
       templatePagesTitle: 'Empresa & Legal',
+      investorsTitle: 'Investidores',
       mainCol1: ['Carteiras KYC', 'Liquidação USDT', 'Conversão BRL/USDT', 'Orquestração PIX', 'Split e liquidação', 'Webhooks HMAC'],
       mainCol2: ['Painel operacional', 'APIs e Sandbox', 'Importação B2B', 'Fintechs', 'SaaS & Plataformas'],
       mainCol3: ['E-commerce', 'Mobilidade', 'Solicitar proposta'],
       utilityCol: ['Visão geral', 'Documentação API', 'Eventos Webhook', 'Ambiente Sandbox'],
       templateCol: ['Início', 'Verticais B2B', 'Compliance', 'Termos de uso', 'Privacidade', 'Política de cookies'],
+      investorsCol: ['Pitch Deck', 'Mercado TAM/SAM/SOM', 'Modelo & Unit Economics', 'Rodada & Data Room'],
       copyrightPrefix: 'Copyright © COINPAG B2B | Infraestrutura tecnológica ',
       copyrightLink1: 'PIX & USDT',
       copyrightMid: ' · ',
@@ -1229,11 +1233,13 @@ export const TRANSLATIONS: Record<Locale, TranslationContent> = {
       mainPagesTitle: 'Modules',
       utilityPagesTitle: 'Product',
       templatePagesTitle: 'Company & Legal',
+      investorsTitle: 'Investors',
       mainCol1: ['KYC Wallets', 'USDT Settlement', 'BRL/USDT FX', 'PIX Routing', 'Split & Payouts', 'HMAC Webhooks'],
       mainCol2: ['Live Dashboard', 'APIs & Sandbox', 'B2B Imports', 'Fintechs', 'SaaS & Platforms'],
       mainCol3: ['E-commerce', 'Mobility', 'Request proposal'],
       utilityCol: ['Product Overview', 'API Docs', 'Webhook Events', 'Sandbox Access'],
       templateCol: ['Home', 'B2B Verticals', 'Compliance', 'Terms of Use', 'Privacy Policy', 'Cookie Policy'],
+      investorsCol: ['Pitch Deck', 'Market TAM/SAM/SOM', 'Business Model', 'Round & Data Room'],
       copyrightPrefix: 'Copyright © COINPAG B2B | Technology infrastructure ',
       copyrightLink1: 'PIX & USDT',
       copyrightMid: ' · ',
@@ -1809,11 +1815,13 @@ export const TRANSLATIONS: Record<Locale, TranslationContent> = {
       mainPagesTitle: 'Módulos',
       utilityPagesTitle: 'Producto',
       templatePagesTitle: 'Empresa y Legal',
+      investorsTitle: 'Inversores',
       mainCol1: ['Carteras KYC', 'Liquidación USDT', 'Conversión BRL/USDT', 'Orquestación PIX', 'Split y liquidación', 'Webhooks HMAC'],
       mainCol2: ['Panel operativo', 'APIs y Sandbox', 'Importación B2B', 'Fintechs', 'SaaS y Plataformas'],
       mainCol3: ['E-commerce', 'Movilidad', 'Pedir propuesta'],
       utilityCol: ['Visión general', 'Documentación API', 'Eventos Webhook', 'Entorno Sandbox'],
       templateCol: ['Inicio', 'Verticales B2B', 'Compliance', 'Términos de uso', 'Privacidad', 'Política de cookies'],
+      investorsCol: ['Pitch Deck', 'Mercado TAM/SAM/SOM', 'Modelo y Unit Economics', 'Ronda y Data Room'],
       copyrightPrefix: 'Copyright © COINPAG B2B | Infraestructura tecnológica ',
       copyrightLink1: 'PIX & USDT',
       copyrightMid: ' · ',
